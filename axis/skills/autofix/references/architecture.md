@@ -8,8 +8,7 @@ mechanism moves each number.
 ## Input
 
 The handover's sections (Goal, System, Evidence, Plan, Done when, Do not, Not covered) are the
-brief. Work from them; do not
-re-derive the diagnosis.
+brief. Work from them; do not re-derive the diagnosis.
 
 **Goal** and **Done when** are fixed. **Plan** is diagnose's prediction from the graph; you have
 the code, so you may change the mechanism when the code shows the plan is wrong, as long as the
@@ -23,7 +22,9 @@ the report with the reason.
    large repo: delegate to `architecture-explorer`, which has the graph. Count the call sites per
    direction and compare with the baseline numbers in **Evidence**. A big gap is calls Sigrid
    cannot resolve; note both counts and work from the measured ones, since moving unmeasured
-   calls moves no rating.
+   calls moves no rating. `architecture_get_findings` with `path` lists flagged
+   dependencies (`UNDESIRABLE`, `CYCLIC`) with call-site lines from the baseline: confirm them,
+   and find missing ones in the source.
 3. **Public surface.** An old path or name referenced from outside the code you control (package
    exports, artifact paths, config or reflection strings, serialized names, plugin registrations)
    keeps working: a forwarding shim at the old location, or the registration updated. Neither
@@ -54,7 +55,8 @@ Sigrid's tools describe the baseline and cannot see your branch, so you redo its
 2. **Numbers.** For the target directory and every neighbor named in **Do not**, count the
    actual call sites crossing each line in the working tree, per direction, as in Preflight 2.
    Compare with **Done when**. Not reached: say which number missed and by how much; do not
-   soften the goal to fit.
+   soften the goal to fit. A targeted finding is gone when no call from its source to its target
+   component remains; a `CYCLIC` pair, when either direction has none.
 3. `/change-feedback architecture` on the diff against the baseline: no new
    cross-directory dependencies, no bypassed facade.
 4. `guardrails_quality_check` on the changed files.

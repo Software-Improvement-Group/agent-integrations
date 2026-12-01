@@ -18,8 +18,9 @@ A good boundary has two properties. When one breaks, it looks like this:
    this directly; an `architecture-explorer` describer confirms what each child does.
    *Broken:* low cohesion, or disconnected clusters in `get_internal` — the directory contains
    two unrelated things, or a child belongs in a neighbor. Fix is structural: split, merge, or
-   move children. Dependency cycles (bidirectional edges) are a signal the boundary between two
-   children is wrong; which is a pointer to a boundary fix.
+   move children. Dependency cycles (bidirectional edges, `CYCLIC` in
+   `architecture_get_findings`) are a signal the boundary between two children is wrong; which
+   is a pointer to a boundary fix.
 
 2. **Information hiding** — external callers reach the directory through a small surface, not
    scattered across its internals. Centralization measures this as % of LOC in files with no
@@ -49,6 +50,11 @@ Gotchas:
   results.
 - `architecture_get_external_deps`: capped at 50. If `truncated`, query per child —
   arithmetic on a capped list is wrong.
+- `architecture_get_findings`: the dependencies Sigrid flagged, file to file, with call-site
+  lines when known: `UNDESIRABLE` breaks a rule in `sigrid.yaml`, `CYCLIC` is part of a
+  component cycle. Use `path` to scope to a candidate. Use it as evidence for an identified
+  candidate. A cycle's reverse direction may come from any file in either component, or be
+  missing here and appear only in the target's outgoing `architecture_get_external_deps`.
 - `architecture-explorer`: describe what each child does, don't judge.
 
 ## Targets and reject rules
@@ -100,8 +106,9 @@ this order:
    sub-rating with its rating, and what the graph and describers showed: the responsibility
    groups with their members, the loose root files, or the neighbor the calls all run to. Then
    the baseline numbers per file involved: calls with the destination, with current siblings,
-   elsewhere, from `architecture_get_external_deps`. Note edges you expect the graph to
-   be missing and whether the source confirmed them.
+   elsewhere, from `architecture_get_external_deps`, and any `architecture_get_findings` on
+   these files with their call sites. Note edges you expect the graph to be missing and whether
+   the source confirmed them.
 4. **Plan** — the fix you predicted, as numbered steps, each with the expected effect on the
    numbers above. Mechanisms: move, split, facade with real calls, reroute or consolidate call
    sites, per `architecture-graph.md`. Full paths, and for a split the units that leave. The reader may
