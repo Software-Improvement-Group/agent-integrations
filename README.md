@@ -1,4 +1,4 @@
-# Sigrid Axis Agent Integrations
+# Sigrid Axis Agents
 
 A Claude Code plugin marketplace for Sigrid Axis
 ([documentation](https://docs.sigrid-says.com/axis/)). Sigrid Axis
