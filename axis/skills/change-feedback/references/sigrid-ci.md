@@ -1,4 +1,4 @@
-# Sigrid CI run (maintainability, open-source, security)
+# Sigrid CI run
 
 ## Preflight checks
 
@@ -9,7 +9,7 @@ Verify these in order before running. If any check fails, stop and ask the user.
 3. **Sigrid CI scripts** — Run `<PYTHON> <SKILL_DIR>/scripts/ensure_sigridci.py`. Fetches the sigridci repository into a persistent cache (`sigrid/sigridci` in the user's cache directory), pulling the latest commit if already cached rather than re-cloning. The script prints the path to the cached directory; capture it as `SIGRIDCI_DIR`.
 4. **Source root** — Use the path the user stated explicitly, else the profile's **Source root** resolved against the repository root, else the repository root.
 5. **Customer and system** — Must match what is registered in Sigrid. Use values the user stated explicitly, else read them from `.sigrid/profile.md`. If the values are only implied (inferred from a company name, repo name, or directory), confirm them before running.
-6. **Capabilities** — A comma-separated string from the models requested: `maintainability` → `maintainability`, `open-source` → `osh`, `security` → `security`. Example: `maintainability,osh`.
+6. **Capabilities** — The requested models, comma-separated, from: `maintainability`, `osh` (open-source), `security`, `architecture`.
 
 ## Running the analysis
 

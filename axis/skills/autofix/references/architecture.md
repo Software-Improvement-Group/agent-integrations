@@ -57,8 +57,10 @@ Sigrid's tools describe the baseline and cannot see your branch, so you redo its
    Compare with **Done when**. Not reached: say which number missed and by how much; do not
    soften the goal to fit. A targeted finding is gone when no call from its source to its target
    component remains; a `CYCLIC` pair, when either direction has none.
-3. `/change-feedback architecture` on the diff against the baseline: no new
+3. `/architecture-drift` on the diff against the baseline: no new
    cross-directory dependencies, no bypassed facade.
+   If the fix targets Sigrid findings, also run `/change-feedback architecture` and check that
+   each targeted finding shows up in `improvedFindings`.
 4. `guardrails_quality_check` on the changed files.
 
 ## Report

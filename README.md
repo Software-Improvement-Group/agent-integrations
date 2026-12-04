@@ -20,9 +20,9 @@ works too.
 | `/axis:diagnose [maintainability\|architecture]` | Reports the system's state for a metrics-based model and names the one fix most worth making. Never changes code |
 | `/axis:triage-findings [security\|reliability\|open-source]` | Goes over a list of findings: false positive, accepted, needs a person, or will fix. Never changes code |
 | `/axis:autofix [maintainability\|architecture\|open-source\|security\|reliability]` | Fixes what was planned, as local commits on a branch |
-| `/axis:architecture-drift` | Checks your diff against Sigrid's dependency graph for new dependencies, bypassed facades, and cycles. Same check as `/axis:change-feedback architecture` |
+| `/axis:architecture-drift` | Checks your diff against Sigrid's dependency graph for new dependencies, bypassed facades, and cycles |
 | `/axis:explore-architecture` | Answers questions about the codebase structure with the `architecture-explorer` agent |
-| `/axis:change-feedback [maintainability\|architecture\|open-source\|security]` | Sigrid's verdict on local changes before you push: Sigrid CI run locally, or architecture drift against Sigrid's graph |
+| `/axis:change-feedback [maintainability\|architecture\|open-source\|security]` | Sigrid's verdict on local changes before you push, from a Sigrid CI run on your machine. |
 
 Plan with `diagnose` or `triage-findings`, then fix with `autofix`, straight away or later. The plan
 is saved as a handover in `.sigrid/handovers/`. The skills stop at local commits and Sigrid
