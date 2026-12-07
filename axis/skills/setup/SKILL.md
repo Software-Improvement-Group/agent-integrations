@@ -35,7 +35,8 @@ read it know what each field means.
    - **Sigrid system**: whatever detection left open or found conflicting. Customer and system can
      be read off the Sigrid URL `sigrid-says.com/<customer>/<system>`. Customer is lowercase
      alphanumeric, at least 2 characters; system is lowercase alphanumeric segments separated by
-     hyphens. Ask again if a value doesn't fit.
+     hyphens. Ask again if a value doesn't fit. Both are required. If the user doesn't know them, 
+     point them to the Sigrid URL and don't write the profile until both are known.
    - **Branch naming**: confirm the inferred pattern, or ask whether they want one.
    - **Findings models**, only if the user uses a non-default security model (`ow10`, `sigsec`,
      `pci4`, `owasvs4c`; default OWASP Top-10) or reliability model (`sigrel`, `5055rel`; default
@@ -44,8 +45,9 @@ read it know what each field means.
    Then, lightly, ask whether they want to customize any skill behavior. Capture only what they
    volunteer; the defaults are fine.
 
-5. **Write** `.sigrid/profile.md` with only the fields that have a value. Leave out anything
-   blank or default, and add the behavior section only when the user gave preferences:
+5. **Write** `.sigrid/profile.md` with customer, system, and the other fields that have a value.
+   Leave out anything else that is blank or default, and add the behavior section only when the
+   user gave preferences:
 
    ```markdown
    # Sigrid profile
