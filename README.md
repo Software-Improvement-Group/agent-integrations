@@ -35,6 +35,16 @@ production code it changed and to fix what the change made worse. The check requ
 customer and system, which it takes from `.sigrid/profile.md`, so run `/axis:setup` first. It's
 on by default. To turn it off: `/plugin` → `Installed` → `axis` → `Configure options` → `Nudge to run guardrails`.
 
+The check can run with the Sigrid MCP tool or with the Axis CLI
+(`npx -y @softwareimprovementgroup/axis-cli@latest run-guardrails`). The CLI needs Node and the
+`SIGRID_TOKEN` environment variable, the same one `/axis:change-feedback` uses. You have to
+export it yourself, because the CLI can't read the token the plugin stores for the MCP server.
+You choose with the `Run guardrails with the Axis CLI` option, which the install dialog asks for.
+If you installed the plugin before this option existed, Claude asks you the first time it runs the
+check and saves your answer to the same option; until then it uses the MCP tool. To change it
+later: `/plugin` → `Installed` → `axis` → `Configure options`. If the CLI can't run, for example
+because `SIGRID_TOKEN` isn't set, Claude falls back to the MCP tool.
+
 The plugin doesn't add an architecture check for you. To have Claude run one before every push,
 add this to your `CLAUDE.md`:
 

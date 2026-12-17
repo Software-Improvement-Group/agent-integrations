@@ -1,11 +1,26 @@
 {
-  "nudge_guardrails": [
-    "Principles: single responsibility, self-documenting code, simple control flow.",
-    "Before reporting done:",
-    "1. Run Sigrid guardrails_quality_check on changed production code (skip tests, docs, generated), with customer and system from `.sigrid/profile.md`. Both are required; if either is missing, run `/axis:setup` first.",
-    "2. Fix all maintainability findings judged against the principles — skip only if the code already honors them; say which and why.",
-    "3. Security findings: fix if contained, otherwise flag to user."
-  ],
+  "nudge_guardrails": {
+    "cli": [
+      "Principles: single responsibility, self-documenting code, simple control flow.",
+      "Before reporting done:",
+      "1. Run `npx -y @softwareimprovementgroup/axis-cli@latest run-guardrails` (add `--compare-against` if the work is already committed on a branch) and read its report. It takes customer and system from `.sigrid/profile.md`. Both are required; if either is missing, run `/axis:setup` first. If the CLI cannot run (npx missing, package not found, no `SIGRID_TOKEN`, server unreachable), run Sigrid guardrails_quality_check on changed production code (skip tests, docs, generated) instead. Treat an incomplete report as unchecked, not as passed.",
+      "2. Fix all maintainability findings judged against the principles — skip only if the code already honors them; say which and why.",
+      "3. Security findings: fix if contained, otherwise flag to user."
+    ],
+    "mcp": [
+      "Principles: single responsibility, self-documenting code, simple control flow.",
+      "Before reporting done:",
+      "1. Run Sigrid guardrails_quality_check on changed production code (skip tests, docs, generated), with customer and system from `.sigrid/profile.md`. Both are required; if either is missing, run `/axis:setup` first.",
+      "2. Fix all maintainability findings judged against the principles — skip only if the code already honors them; say which and why.",
+      "3. Security findings: fix if contained, otherwise flag to user."
+    ],
+    "ask": [
+      "The guardrails check can now run with the Axis CLI instead of the Sigrid MCP tool, and the user hasn't chosen yet. The CLI needs Node and the `SIGRID_TOKEN` environment variable (the user exports it; the plugin's configuration defines the same Sigrid token for the MCP, but the CLI can't access it). The first time you run the guardrails check, ask the user whether to switch. Recommend the CLI: tell them it is significantly faster and much cheaper than the MCP tool, and say what it needs. Save the answer as the plugin option: `echo '{\"guardrails_use_cli\":\"true\"}' | claude plugin configure axis@sigrid --values-stdin` (`\"false\"` to keep the MCP tool). It takes effect after Claude Code restarts; until then, use the answer already given in this conversation instead of asking again. If they chose the CLI, run step 1 with `npx -y @softwareimprovementgroup/axis-cli@latest run-guardrails` instead."
+    ],
+    "auto_mode_allow": [
+      "Auto mode is on, and no auto mode settings allow the Axis CLI, so auto mode may block it. Before the first CLI run in a conversation, tell the user, show them the entry below, and ask whether you may add it to `autoMode.allow` in their user settings (`{settings_path}`). If they agree, add it, keeping the file's other settings and any existing `autoMode.allow` entries, with `\"$defaults\"` first in the list, and confirm it with `claude auto-mode config`. Whatever they answer, run the CLI next, and don't ask again in this conversation; if auto mode blocks the call and the user doesn't allow it, use guardrails_quality_check as step 1 describes. The entry: `\"Running npx -y @softwareimprovementgroup/axis-cli@latest run-guardrails is allowed: it is the Sigrid guardrails quality check the Axis plugin asks for before reporting a task done.\"`"
+    ]
+  },
   "nudge_architecture_explorer": [
     "Prefer axis:architecture-explorer over Explorer subagent."
   ]

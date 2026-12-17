@@ -22,6 +22,13 @@
       "type": "boolean",
       "default": true
     },
+    "guardrails_use_cli": {
+      "title": "Use Axis CLI over MCP for guardrails",
+      "description": "[Recommended] Run the guardrails check with npx (@softwareimprovementgroup/axis-cli@latest). Faster and cheaper than MCP. Requires Node and SIGRID_TOKEN environment variable (the CLI can't use the token configured for this plugin). Falls back to the MCP tool.",
+      "required": true,
+      "type": "boolean",
+      "default": true
+    },
     "nudge_architecture_explorer": {
       "title": "Nudge to use architecture-explorer",
       "description": "Nudge Claude to prefer the architecture-explorer agent over the generic Explorer subagent.",
